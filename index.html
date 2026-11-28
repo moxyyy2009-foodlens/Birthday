@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A little something for you</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,500&family=Caveat:wght@500&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<style>
+/* ===== EDIT THESE IN THE SCRIPT AT THE BOTTOM: NAME, DATE, FROM, LETTER, PHOTOS ===== */
+:root{--pink:#e8456f;--pink2:#f7a8bd;--ink:#2b2230;--cream:#fff8ef;--gold:#f5c542;--night:#1b1f4a}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{font-family:Nunito,system-ui,sans-serif;color:var(--ink);background:#f6e9ef;overflow:hidden;
+ padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.scene{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+ text-align:center;padding:24px;opacity:0;pointer-events:none;transition:opacity .7s;
+ background:linear-gradient(160deg,#fff4f0,#f4e6f7 60%,#e9ecff)}
+.scene.on{opacity:1;pointer-events:auto}
+h1,h2{font-family:Fraunces,Georgia,serif;font-weight:500;line-height:1.15;font-size:clamp(28px,7vw,46px)}
+h1 em,h2 em{font-style:italic;color:var(--pink)}
+.script{font-family:Caveat,cursive;font-size:24px;color:var(--pink)}
+p.sub{margin-top:10px;font-size:15px;opacity:.7;max-width:30ch}
+.btn{margin-top:26px;border:0;border-radius:99px;padding:14px 28px;font:800 16px Nunito,sans-serif;color:#fff;
+ background:var(--pink);box-shadow:0 8px 20px #e8456f55;cursor:pointer;transition:transform .15s}
+.btn:active{transform:scale(.95)}
+.btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.big{font-size:clamp(90px,26vw,150px);line-height:1;margin:10px 0}
+
+/* envelope */
+.env{position:relative;width:min(70vw,280px);aspect-ratio:1.4;margin:26px 0 4px;background:#f1dcb4;border-radius:10px;
+ box-shadow:0 14px 30px #0002;animation:bob 3s ease-in-out infinite}
+.env::before{content:"";position:absolute;inset:0;border-radius:10px;
+ background:linear-gradient(to bottom right,transparent 49.5%,#e6c996 50%) left/50% 100% no-repeat,
+ linear-gradient(to bottom left,transparent 49.5%,#e6c996 50%) right/50% 100% no-repeat}
+.env i{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);font-size:48px;font-style:normal}
+@keyframes bob{50%{transform:translateY(-8px) rotate(-1deg)}}
+
+/* dark room */
+#s2{background:radial-gradient(circle at 50% 20%,#2e3380,var(--night));color:#fff}
+#s2 h2{color:#fff}#s2 .script{color:var(--gold)}
+#s2 .btn{background:var(--gold);color:#4a3600;box-shadow:0 8px 24px #f5c54266}
+.star{position:absolute;color:#fff;animation:tw 2.5s infinite}
+@keyframes tw{50%{opacity:.2}}
+
+/* party */
+#s3{background:repeating-linear-gradient(90deg,#fdf6e3 0 38px,#ece6fb 38px 76px)}
+.flags{position:absolute;top:0;left:0;right:0;font-size:34px;letter-spacing:4px;white-space:nowrap;overflow:hidden}
+.balloons{position:absolute;bottom:0;width:100%;display:flex;justify-content:space-around;font-size:56px;padding-bottom:6vh}
+.balloons span{animation:bob 3s ease-in-out infinite}
+.balloons span:nth-child(2n){animation-delay:-1.2s}
+.date{display:inline-block;margin-top:10px;padding:5px 14px;border-radius:99px;background:#fff;font-weight:800;font-size:13px;box-shadow:0 2px 8px #0001}
+
+/* cake */
+.cake{position:relative;width:200px;height:190px;margin:20px 0 6px;touch-action:none;cursor:ns-resize}
+.tier{position:absolute;left:50%;transform:translateX(-50%);border-radius:14px 14px 8px 8px;overflow:hidden}
+.t1{bottom:0;width:200px;height:70px;background:#f7a8bd}
+.t2{bottom:70px;width:140px;height:60px;background:#fff;box-shadow:inset 0 -10px #ffc6d6}
+.t3{bottom:130px;width:90px;height:40px;background:#f7a8bd}
+.tier::after{content:"";position:absolute;top:0;left:0;right:0;height:14px;background:#fff;border-radius:0 0 50% 50%/0 0 100% 100%}
+.cand{position:absolute;bottom:170px;font-size:26px}
+.half{position:absolute;inset:0;transition:transform 1s cubic-bezier(.3,1.4,.5,1)}
+.half.l{clip-path:inset(0 50% 0 0)}.half.r{clip-path:inset(0 0 0 50%)}
+.cake.cut .half.l{transform:translateX(-18px) rotate(-3deg)}
+.cake.cut .half.r{transform:translateX(18px) rotate(3deg)}
+.hint{margin-top:8px;font-size:13px;opacity:.6}
+
+/* memories */
+.pols{display:flex;gap:16px;width:100vw;margin:18px 0 0;padding:14px 24px 22px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+.pol{flex:0 0 auto;width:210px;scroll-snap-align:center;background:#fff;padding:10px 10px 30px;box-shadow:0 8px 18px #0003;font:500 20px Caveat,cursive;
+ transform:rotate(var(--r,0deg))}
+.pol .ph{aspect-ratio:1;border-radius:3px;background:linear-gradient(135deg,#ffd9a8,#f7a8bd);display:grid;place-items:center;font-size:56px;overflow:hidden}
+.pol img{width:100%;height:100%;object-fit:cover}
+.swipe{font-size:13px;opacity:.6;margin-top:2px}
+
+/* letter */
+.paper{background:var(--cream);border-radius:8px;padding:26px 24px;max-width:420px;width:100%;max-height:66vh;overflow:auto;text-align:left;
+ box-shadow:0 14px 34px #0002;font:500 16px/1.65 Fraunces,Georgia,serif}
+.paper .script{display:block;margin-bottom:8px}
+.paper p+p{margin-top:12px}
+.sign{text-align:right;font-family:Caveat,cursive;font-size:26px;color:var(--pink)}
+
+/* password + music button */
+#pw{margin-top:20px;width:min(80vw,280px);padding:14px 18px;border:2px solid var(--pink2);border-radius:99px;font:600 17px Nunito,sans-serif;text-align:center;background:#fff;color:var(--ink)}
+#pw:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+#mus{position:fixed;top:calc(12px + env(safe-area-inset-top));right:12px;z-index:10;width:42px;height:42px;border:0;border-radius:50%;background:#ffffffcc;font-size:20px;cursor:pointer;box-shadow:0 3px 10px #0002}
+/* candles */
+.cdl{display:flex;gap:18px;justify-content:center;margin-top:26px;position:relative;z-index:1;margin-bottom:-6px}
+.cdl button{position:relative;width:44px;height:96px;border:0;background:none;cursor:pointer}
+.cdl button::after{content:"";position:absolute;left:50%;bottom:0;width:14px;height:50px;margin-left:-7px;border-radius:3px;background:repeating-linear-gradient(#fff 0 8px,#f7a8bd 8px 16px)}
+.cdl button::before{content:"";position:absolute;left:50%;bottom:56px;width:14px;height:24px;margin-left:-7px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;
+ background:radial-gradient(#fff6c8,#ffb92e 70%);box-shadow:0 0 20px 8px #ffb92e88;animation:fl .5s infinite alternate;transition:opacity .3s}
+.cdl button.out::before{opacity:0;animation:none}
+.cdl button:focus-visible{outline:3px solid var(--ink);border-radius:8px}
+@keyframes fl{to{transform:scale(1.12,.9) rotate(5deg)}}
+.base{width:240px;height:90px;border-radius:16px;background:linear-gradient(#fff 0 24px,#f7a8bd 24px);box-shadow:0 12px 22px #0002}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:9}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}}
+</style>
+</head>
+<body>
+
+<section class="scene" id="sP">
+ <span class="script">a secret first</span>
+ <h2>What's the password?</h2>
+ <p class="sub" id="pwHint"></p>
+ <input id="pw" type="text" autocomplete="off" autocapitalize="none" aria-label="Password" placeholder="type it here">
+ <p class="sub" id="pwErr" hidden>Not quite. Try again.</p>
+ <button class="btn" id="pwGo">Unlock</button>
+</section>
+
+<section class="scene" id="s1">
+ <span class="script">a little something ✦</span>
+ <h1>There's something <em>for you</em></h1>
+ <p class="sub">A tiny birthday surprise, made just for you.</p>
+ <div class="env"><i>💗</i></div>
+ <button class="btn" data-next="s2">Open your surprise</button>
+</section>
+
+<section class="scene" id="s2">
+ <span class="star" style="top:12%;left:15%">✦</span><span class="star" style="top:22%;right:18%;animation-delay:-1s">✧</span><span class="star" style="top:60%;left:10%;animation-delay:-.5s">✦</span>
+ <span class="script">Shhh…</span>
+ <h2>The room is waiting for you.</h2>
+ <p class="sub" style="color:#fff">Someone left the lights off on purpose.</p>
+ <button class="btn" data-next="s3">Turn on the lights</button>
+</section>
+
+<section class="scene" id="s3">
+ <div class="flags">🎉🚩🎊🚩🎉🚩🎊🚩🎉🚩🎊🚩</div>
+ <span class="script">look who's having a birthday</span>
+ <h1>Happy Birthday,<br><em class="nm"></em> ✨</h1>
+ <span class="date"></span>
+ <button class="btn" data-next="s4">There's more</button>
+ <div class="balloons"><span>🎈</span><span>🧸</span><span>🎈</span><span>🎁</span><span>🎈</span></div>
+</section>
+
+<section class="scene" id="s4">
+ <span class="script">cake time</span>
+ <h2 id="cakeT">Make the first cut ✨</h2>
+ <div class="cake" id="cake" role="button" tabindex="0" aria-label="Cake. Swipe down or press Enter to cut">
+  <span class="cand" style="left:76px">🕯️</span><span class="cand" style="left:98px">🕯️</span>
+  <div class="half l"><div class="tier t1"></div><div class="tier t2"></div><div class="tier t3"></div></div>
+  <div class="half r"><div class="tier t1"></div><div class="tier t2"></div><div class="tier t3"></div></div>
+ </div>
+ <p class="hint" id="cakeH">Swipe down across the cake, top to bottom.</p>
+ <button class="btn" id="wishBtn" data-next="s5" hidden>Make a wish ✨</button>
+</section>
+
+<section class="scene" id="s5">
+ <h2 id="wishT">Close your eyes…</h2>
+ <p class="sub" id="wishS">Make a wish, then tap each candle to blow it out.</p>
+ <div class="cdl"><button aria-label="Blow out candle"></button><button aria-label="Blow out candle"></button><button aria-label="Blow out candle"></button></div>
+ <div class="base"></div>
+ <button class="btn" id="toPhotos" data-next="s6" hidden>See our memories</button>
+</section>
+
+<section class="scene" id="s6">
+ <h2>Some moments are worth keeping forever.</h2>
+ <p class="sub">All the laughs, chaos, late-night talks and little moments.</p>
+ <div class="pols" id="pols"></div>
+ <p class="swipe">swipe through →</p>
+ <button class="btn" data-next="s7">Read your letter 💌</button>
+</section>
+
+<section class="scene" id="s7">
+ <div class="paper" id="paper"></div>
+ <button class="btn" data-next="s8">One last thing 🎁</button>
+</section>
+
+<section class="scene" id="s8" style="background:linear-gradient(160deg,#ffe6ec,#f3d8f7)">
+ <div class="big">🧸🎈</div>
+ <h1>Happy Birthday,<br><em class="nm"></em>! 🎂</h1>
+ <p class="sub" id="end"></p>
+ <button class="btn" style="background:#fff;color:var(--ink)" id="replay">Replay the surprise ↻</button>
+</section>
+
+<button id="mus" hidden aria-label="Music on or off">🔊</button>
+<canvas id="fx"></canvas>
+
+<script>
+/* ---------- EDIT ME ---------- */
+const NAME   = "Vinamra";
+const DATE   = "29 November";
+const FROM   = "Someone Special";
+const END    = "May this year bring you countless little reasons to smile.";
+const LETTER = [
+  "Happy Birthday! ❤️",
+  "I honestly don't know where to start. From random 11–12 o'clock plans to suddenly deciding to go somewhere without even thinking twice, we've collected so many memories that I don't think either of us could explain them all.",
+  "Those random trips to Khagaria, Aguwani, Begusarai, and all the places in between — especially the ones without informing our parents 😂 — will always be some of my favourite memories. Somehow, we always managed to turn an ordinary day into a whole adventure.",
+  "And it's not just the trips. It's the random conversations, stupid jokes, pointless arguments, teasing each other for absolutely no reason, laughing at things that probably aren't even funny, making plans that never happen, and somehow always finding something ridiculous to do.",
+  "We might not say it every day, but I'm genuinely grateful for all these little moments. Because years from now, I don't think we'll remember every ordinary day, but I'm pretty sure we'll remember these stupid adventures and laugh about them all over again.",
+  "I hope life brings you everything you've been wishing for — happiness, success, good health, endless laughter, and all the beautiful things you deserve.",
+  "Never change too much, because honestly, finding another person willing to make the same questionable decisions at random hours would be difficult. 😂",
+  "Here's to more spontaneous plans, more unexplained disappearances, more unforgettable adventures, and many more birthdays together.",
+  "Happy Birthday once again! ❤️",
+  "And remember, getting older is compulsory, but acting mature is completely optional. 😂"
+];
+// PHOTOS: put your pictures next to index.html, named photo1.jpg ... photo10.jpg
+// (or change the names below). Add or delete lines freely; 14 are set up below. Captions are optional.
+// If a file is missing, a placeholder shows instead of a broken image.
+const PHOTOS = [
+  {src:"photo1.jpg", cap:"that sunny picnic", emoji:"🧺"},
+  {src:"photo2.jpg", cap:"counting stars", emoji:"🌠"},
+  {src:"photo3.jpg", cap:"the great baking fail", emoji:"🍪"},
+  {src:"photo4.jpg", cap:"us being us", emoji:"😄"},
+  {src:"photo5.jpg", cap:"best day", emoji:"💗"},
+  {src:"photo6.jpg", cap:"", emoji:"🎈"},
+  {src:"photo7.jpg", cap:"", emoji:"🎂"},
+  {src:"photo8.jpg", cap:"", emoji:"✨"},
+  {src:"photo9.jpg", cap:"", emoji:"🌸"},
+  {src:"photo10.jpg", cap:"", emoji:"📸"},
+  {src:"photo11.jpg", cap:"", emoji:"🎶"},
+  {src:"photo12.jpg", cap:"", emoji:"🌅"},
+  {src:"photo13.jpg", cap:"", emoji:"☕"},
+  {src:"photo14.jpg", cap:"", emoji:"🧸"}
+];
+// Secret password gate. Leave "" to turn it off. (Not real security: anyone can view the page source. It's just for fun.)
+const PASSWORD = "akricha i love u";
+const HINT     = "Hint: a name and three little words";
+// Background music: put an mp3 next to index.html. Leave "" for no music.
+const MUSIC    = "music.mp3";
+/* ----------------------------- */
+
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+$$(".nm").forEach(e=>e.textContent=NAME); $(".date").textContent=DATE; $("#end").textContent=END+"  — with love, "+FROM;
+$("#paper").innerHTML='<span class="script">just for you, '+NAME+'</span>'+LETTER.map(t=>"<p></p>").join("")+'<p class="sign"></p>';
+$$("#paper p:not(.sign)").forEach((p,i)=>p.textContent=LETTER[i]); $(".sign").textContent=FROM;
+
+PHOTOS.forEach((p,i)=>{
+  const d=document.createElement("div"); d.className="pol"; d.style.setProperty("--r",[-3,2,-2,3,-1][i%5]+"deg");
+  const ph=document.createElement("div"); ph.className="ph"; ph.textContent=p.emoji||"💗";
+  if(p.src){const im=new Image(); im.alt=""; im.onload=()=>{ph.textContent="";ph.appendChild(im)}; im.src=p.src}
+  d.appendChild(ph); d.append(p.cap||""); $("#pols").appendChild(d);
+});
+
+function go(id){
+  $$(".scene").forEach(s=>s.classList.toggle("on",s.id===id));
+  if(id==="s3") confetti(120);
+  if(id==="s2") startMusic();
+  if(id==="s6") $("#pols").scrollLeft=0;
+  if(id==="s8") confetti(180);
+}
+$$("[data-next]").forEach(b=>b.onclick=()=>go(b.dataset.next));
+$("#replay").onclick=()=>{$("#cake").classList.remove("cut");$("#wishBtn").hidden=true;$("#cakeH").hidden=false;
+ $("#cakeT").textContent="Make the first cut ✨";$("#wishT").textContent="Close your eyes…";$("#wishS").textContent="Make a wish, then tap each candle to blow it out.";
+ $$(".cdl button").forEach(b=>b.classList.remove("out"));$("#toPhotos").hidden=true;go("s1")};
+
+/* cake: swipe down or press Enter */
+const cake=$("#cake");let y0=null;
+function cut(){ if(cake.classList.contains("cut"))return; cake.classList.add("cut");
+ $("#cakeT").textContent="You did it! 🎉";$("#cakeH").hidden=true;$("#wishBtn").hidden=false;confetti(80)}
+cake.onpointerdown=e=>y0=e.clientY;
+cake.onpointermove=e=>{if(y0!==null&&e.clientY-y0>50){cut();y0=null}};
+cake.onpointerup=()=>y0=null;
+cake.onkeydown=e=>{if(e.key==="Enter"||e.key===" ")cut()};
+
+/* candles: tap each one to blow it out */
+$$(".cdl button").forEach(b=>b.onclick=()=>{b.classList.add("out");
+ if(!$$(".cdl button:not(.out)").length){$("#wishT").textContent="Your wish is on its way ✨";
+  $("#wishS").textContent="Somewhere, a tiny star just said yes.";$("#toPhotos").hidden=false;confetti(80)}});
+
+/* music */
+let audio=null;
+function startMusic(){
+  if(!MUSIC||audio)return;
+  audio=new Audio(MUSIC);audio.loop=true;audio.volume=.6;
+  audio.onerror=()=>{$("#mus").hidden=true};
+  audio.play().then(()=>{$("#mus").hidden=false}).catch(()=>{audio=null});
+}
+$("#mus").onclick=()=>{if(!audio)return;if(audio.paused){audio.play();$("#mus").textContent="🔊"}else{audio.pause();$("#mus").textContent="🔇"}};
+
+/* password */
+$("#pwHint").textContent=HINT;
+function tryPw(){
+  const n=x=>x.trim().toLowerCase().replace(/\s+/g," ");
+  if(n($("#pw").value)===n(PASSWORD))go("s1");
+  else{$("#pwErr").hidden=false;$("#pw").select()}
+}
+$("#pwGo").onclick=tryPw;$("#pw").onkeydown=e=>{if(e.key==="Enter")tryPw()};
+
+
+/* start */
+go(PASSWORD?"sP":"s1");
+
+/* confetti */
+const cv=$("#fx"),cx=cv.getContext("2d");let bits=[],raf;
+function size(){cv.width=innerWidth;cv.height=innerHeight} size();addEventListener("resize",size);
+function confetti(n){
+  const cols=["#e8456f","#f5c542","#7fd1ae","#8ab4ff","#f7a8bd"];
+  for(let i=0;i<n;i++)bits.push({x:Math.random()*cv.width,y:-20-Math.random()*cv.height*.3,vx:Math.random()*2-1,vy:2+Math.random()*3,
+   w:6+Math.random()*6,r:Math.random()*6,vr:Math.random()*.3-.15,c:cols[i%5]});
+  if(!raf)tick();
+}
+function tick(){
+  cx.clearRect(0,0,cv.width,cv.height);
+  bits=bits.filter(b=>b.y<cv.height+20);
+  bits.forEach(b=>{b.x+=b.vx;b.y+=b.vy;b.r+=b.vr;cx.save();cx.translate(b.x,b.y);cx.rotate(b.r);cx.fillStyle=b.c;cx.fillRect(-b.w/2,-b.w/4,b.w,b.w/2);cx.restore()});
+  raf=bits.length?requestAnimationFrame(tick):0;
+}
+</script>
+</body>
+</html>
